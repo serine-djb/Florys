@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flory's — Boutique de Fleurs en Ligne (DZD)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bordeaux: #6d1b2b;
+      --bordeaux-dark: #4f111e;
+      --bordeaux-soft: #8d2c40;
+      --beige: #efe5d8;
+      --beige-dark: #dfd0bc;
+      --offwhite: #fbf8f4;
+      --surface: #ffffff;
+      --rose-pale: #f6dfe3;
+      --rose-accent: #d9a7b0;
+      --ink: #24191c;
+      --muted: #6b5a5f;
+      --border: #e7dbd0;
+      --success: #246a49;
+      --danger: #a62639;
+      --warning: #9a6714;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(79, 17, 30, 0.07);
+      --shadow-lg: 0 20px 46px rgba(79, 17, 30, 0.12);
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--offwhite);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: var(--transition);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 380px;
+    }
+
+    html[dir="rtl"] .toast-container {
+      right: auto;
+      left: 24px;
+    }
+
+    .toast {
+      background: var(--bordeaux-dark);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--rose-accent);
+      font-size: 0.92rem;
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast.success { border-left-color: #6ee7b7; }
+    .toast.error { border-left-color: #fda4af; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--bordeaux);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(109, 27, 43, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--bordeaux-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--beige);
+      color: var(--bordeaux-dark);
+      border: 1px solid var(--beige-dark);
+    }
+
+    .btn-secondary:hover {
+      background: var(--rose-pale);
+      border-color: var(--rose-accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--bordeaux);
+      border: 1.5px solid var(--bordeaux);
+    }
+
+    .btn-outline:hover {
+      background: var(--rose-pale);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-rose {
+      background: var(--rose-pale);
+      color: var(--bordeaux-dark);
+    }
+
+    .badge-ok {
+      background: #e6f4ec;
+      color: var(--success);
+    }
+
+    .badge-low {
+      background: #fef4e3;
+      color: var(--warning);
+    }
+
+    .badge-out {
+      background: #fde8ec;
+      color: var(--danger);
+    }
+
+    /* Auth Gate Screen */
+    #auth-gate {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      background: var(--offwhite);
+    }
+
+    .auth-visual {
+      position: relative;
+      background: linear-gradient(155deg, rgba(79, 17, 30, 0.78), rgba(109, 27, 43, 0.58)),
+        url('https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .auth-visual h1 {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .auth-visual p {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 460px;
+      font-size: 1rem;
+    }
+
+    .auth-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(24px, 5vw, 64px);
+      background: var(--offwhite);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 34px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--beige);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 24px;
+    }
+
+    .auth-tab {
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--bordeaux);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--offwhite);
+      color: var(--ink);
+      font-size: 0.93rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--bordeaux);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(109, 27, 43, 0.1);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 5px;
+    }
+
+    /* Header & Navigation */
+    .topbar {
+      background: var(--beige);
+      border-bottom: 1px solid var(--beige-dark);
+      padding: 8px 0;
+      font-size: 0.84rem;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lang-btn.active {
+      background: var(--bordeaux);
+      color: #fff;
+    }
+
+    header.main-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 248, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--bordeaux);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bordeaux), var(--rose-accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: var(--rose-pale);
+      color: var(--bordeaux);
+    }
+
+    .cart-pill {
+      background: var(--bordeaux);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-left: 4px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--beige);
+      color: var(--bordeaux);
+      font-weight: 700;
+    }
+
+    /* Sections & Views */
+    section.page-section {
+      padding: 46px 0 64px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      color: var(--bordeaux-dark);
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 490px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(95deg, rgba(58, 11, 21, 0.84) 0%, rgba(109, 27, 43, 0.56) 55%, rgba(0, 0, 0, 0.25) 100%),
+        url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      margin-top: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-content {
+      padding: clamp(28px, 6vw, 64px);
+      max-width: 620px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.08;
+      margin: 14px 0 18px;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 26px;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      background: var(--beige);
+    }
+
+    .price-tag {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--bordeaux);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--bordeaux);
+      color: #fff;
+      border-color: var(--bordeaux);
+    }
+
+    /* Custom Bouquet Builder */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .builder-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .builder-step h3 {
+      font-size: 1.5rem;
+      color: var(--bordeaux);
+      margin-bottom: 14px;
+    }
+
+    .flower-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .flower-row:last-child {
+      border-bottom: none;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--offwhite);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--beige);
+      color: var(--bordeaux-dark);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--bordeaux);
+      color: #fff;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      background: var(--offwhite);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .option-card.selected {
+      border-color: var(--bordeaux);
+      background: var(--rose-pale);
+      color: var(--bordeaux-dark);
+    }
+
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+    }
+
+    /* Live Bouquet & AI Preview */
+    .preview-sticky {
+      position: sticky;
+      top: 88px;
+    }
+
+    .bouquet-canvas {
+      border-radius: var(--radius);
+      padding: 26px;
+      text-align: center;
+      border: 2px solid var(--beige-dark);
+      background: linear-gradient(180deg, #fffdfa 0%, var(--beige) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bouquet-visual-stage {
+      width: 220px;
+      height: 220px;
+      margin: 12px auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: var(--transition);
+      box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.7), 0 12px 24px rgba(109, 27, 43, 0.14);
+    }
+
+    .bouquet-stems-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .ai-render-box {
+      margin-top: 16px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--offwhite);
+      padding: 12px;
+      text-align: left;
+    }
+
+    .ai-render-box img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Greeting Card Preview */
+    .greeting-preview {
+      margin-top: 14px;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: var(--offwhite);
+      border: 1px solid var(--rose-accent);
+      font-style: italic;
+    }
+
+    .greeting-preview.classic-style {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      background: #fff;
+    }
+
+    .greeting-preview.modern-style {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.94rem;
+      background: var(--rose-pale);
+    }
+
+    /* Loyalty Progress */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--beige);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bordeaux), var(--rose-accent));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Tables & Admin */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[dir="rtl"] th, html[dir="rtl"] td {
+      text-align: right;
+    }
+
+    th {
+      background: var(--beige);
+      color: var(--bordeaux-dark);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--bordeaux-dark);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 52px 0 28px;
+      margin-top: 40px;
+    }
+
+    footer h3, footer h4 {
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .footer-link {
+      display: block;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .footer-link:hover {
+      color: var(--rose-pale);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 10, 14, 0.58);
+      display: grid;
+      place-items: center;
+      z-index: 9000;
+      padding: 18px;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      #auth-gate {
+        grid-template-columns: 1fr;
+      }
+      .auth-visual {
+        min-height: 250px;
+        padding: 28px;
+      }
+      .grid-3, .builder-layout, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .preview-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-wrap {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==================== AUTHENTICATION GATE ==================== -->
+  <div id="auth-gate">
+    <div class="auth-visual">
+      <div>
+        <div class="logo" style="color:#fff;">
+          <span class="logo-mark">✿</span>
+          <span>Flory's</span>
+        </div>
+      </div>
+      <div>
+        <span class="badge badge-rose" style="margin-bottom:12px;">Algérie • Livraison & Retrait • DZD</span>
+        <h1>Chaque fleur raconte une histoire</h1>
+        <p>Créez votre compte ou connectez-vous pour accéder à notre boutique florale, composer vos bouquets sur mesure et cumuler des points de fidélité.</p>
+      </div>
+      <div style="font-size:0.84rem; opacity:0.85;">
+        Atelier Floral Flory's — Alger • Oran • Constantine
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:2rem; color:var(--bordeaux-dark);">Bienvenue chez Flory's</h2>
+            <p style="font-size:0.88rem; color:var(--muted);">Accès direct à la boutique après authentification</p>
+          </div>
+          <div class="lang-switch" id="auth-lang-switch"></div>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Connexion</button>
+          <button type="button" class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Inscription</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-email">Adresse e-mail</label>
+            <input type="email" id="login-email" class="form-control" placeholder="exemple@email.dz" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Mot de passe</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
+          </div>
+          <div id="login-error" class="error-msg hidden"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Se connecter</button>
+          <div style="margin-top:14px; padding:12px; border-radius:var(--radius-sm); background:var(--offwhite); border:1px solid var(--border); font-size:0.8rem; color:var(--muted);">
+            <strong>Comptes de démonstration :</strong><br />
+            Cliente : <code>amira@florys.dz</code> / <code>Fleur123!</code><br />
+            Admin : <code>admin@florys.dz</code> / <code>Admin123!</code>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label for="reg-username">Nom d'utilisateur</label>
+            <input type="text" id="reg-username" class="form-control" placeholder="Ex: Yasmine Benali" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Adresse e-mail</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="yasmine@exemple.dz" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Numéro de téléphone</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="0550 12 34 56" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Mot de passe</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="Au moins 6 caractères" required />
+          </div>
+          <div id="reg-error" class="error-msg hidden"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Créer mon compte et entrer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN STORE APPLICATION ==================== -->
+  <div id="app-shell" class="hidden">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div id="welcome-banner" style="font-weight:600; color:var(--bordeaux-dark);"></div>
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <span class="badge badge-rose" id="topbar-loyalty">Bronze • 0 pts</span>
+          <div class="lang-switch" id="app-lang-switch"></div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="handleLogout()">Déconnexion</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="main-header">
+      <div class="container nav-wrap">
+        <a href="#home" class="logo" onclick="navigateTo('home'); return false;">
+          <span class="logo-mark">✿</span>
+          <span>Flory's</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
+
+        <nav class="nav-links" id="nav-links">
+          <button type="button" class="nav-link active" data-nav="home" onclick="navigateTo('home')">Accueil</button>
+          <button type="button" class="nav-link" data-nav="shop" onclick="navigateTo('shop')">Boutique</button>
+          <button type="button" class="nav-link" data-nav="builder" onclick="navigateTo('builder')">Créer mon bouquet</button>
+          <button type="button" class="nav-link" data-nav="loyalty" onclick="navigateTo('loyalty')">Programme fidélité</button>
+          <button type="button" class="nav-link" data-nav="cart" onclick="navigateTo('cart')">
+            Mon panier <span class="cart-pill" id="nav-cart-count">0</span>
+          </button>
+          <button type="button" class="nav-link" data-nav="account" onclick="navigateTo('account')">Mon compte</button>
+          <button type="button" class="nav-link hidden" id="nav-admin-btn" data-nav="admin" onclick="navigateTo('admin')">Admin</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. HOME VIEW -->
+      <section id="view-home" class="page-section">
+        <div class="container">
+          <div class="hero">
+            <div class="hero-content">
+              <span class="badge badge-rose">Maison Florale d'Algérie • DZD</span>
+              <h1 id="hero-title">Chaque fleur raconte une histoire</h1>
+              <p id="hero-desc">
+                Chez <strong>Flory's</strong>, chaque tige est sélectionnée avec soin pour célébrer vos moments précieux : naissances, fiançailles, anniversaires ou simples attentions du quotidien.
+              </p>
+              <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="navigateTo('shop')">Découvrir nos bouquets</button>
+                <button type="button" class="btn btn-secondary" onclick="navigateTo('builder')">Composer sur mesure</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Bouquets -->
+          <div style="margin-top:64px;">
+            <div class="section-head">
+              <div>
+                <h2>Bouquets populaires</h2>
+                <p>Nos créations les plus appréciées par nos clients à travers l'Algérie.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('shop')">Voir tout le catalogue</button>
+            </div>
+            <div class="grid-3" id="popular-products-grid"></div>
+          </div>
+
+          <!-- Services -->
+          <div style="margin-top:64px;">
+            <div class="section-head">
+              <div>
+                <h2>Nos services floraux</h2>
+                <p>Une expérience fluide, soignée et pensée pour chaque occasion.</p>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="card card-body">
+                <span class="badge badge-rose" style="margin-bottom:10px;">Service 01</span>
+                <h3 style="font-size:1.5rem; color:var(--bordeaux); margin-bottom:8px;">Livraison & Retrait</h3>
+                <p style="color:var(--muted); font-size:0.92rem;">Livraison soignée à domicile à la date souhaitée ou retrait rapide en boutique selon votre préférence.</p>
+              </div>
+              <div class="card card-body">
+                <span class="badge badge-rose" style="margin-bottom:10px;">Service 02</span>
+                <h3 style="font-size:1.5rem; color:var(--bordeaux); margin-bottom:8px;">Carte message offerte</h3>
+                <p style="color:var(--muted); font-size:0.92rem;">Ajoutez le prénom du destinataire et un mot doux sur une carte élégante imprimée avec votre bouquet.</p>
+              </div>
+              <div class="card card-body">
+                <span class="badge badge-rose" style="margin-bottom:10px;">Service 03</span>
+                <h3 style="font-size:1.5rem; color:var(--bordeaux); margin-bottom:8px;">Fidélité récompensée</h3>
+                <p style="color:var(--muted); font-size:0.92rem;">Cumulez des points à chaque commande et gravissez les paliers Bronze, Argent et Or pour profiter d'avantages exclusifs.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Bouquet Highlight -->
+          <div class="card" style="margin-top:64px; background:linear-gradient(120deg, var(--beige) 0%, var(--rose-pale) 100%);">
+            <div class="card-body" style="padding:36px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
+              <div style="max-width:620px;">
+                <span class="badge badge-rose" style="margin-bottom:10px;">Atelier Personnalisé</span>
+                <h2 style="font-size:2.3rem; color:var(--bordeaux-dark); margin-bottom:10px;">Imaginez votre bouquet unique</h2>
+                <p style="color:var(--ink); font-size:0.95rem;">
+                  Choisissez vos fleurs (roses rouges, roses, blanches, tulipes, lys, marguerites…), le nombre exact de tiges, la forme, le papier bordeaux, beige, rose pâle ou blanc cassé, les rubans et générez un aperçu visuel assisté par IA avant de commander.
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="navigateTo('builder')">Lancer le créateur</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SHOP CATALOGUE VIEW -->
+      <section id="view-shop" class="page-section hidden">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Catalogue de bouquets</h2>
+              <p>Des compositions fraîches préparées avec soin, tarifées en dinars algériens (DZD).</p>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="category-filters"></div>
+          <div class="grid-3" id="shop-products-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. CUSTOM BOUQUET BUILDER VIEW -->
+      <section id="view-builder" class="page-section hidden">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Créateur de bouquets personnalisés</h2>
+              <p>Composez votre création étape par étape avec calcul automatique en DZD, aperçu visuel et carte message.</p>
+            </div>
+          </div>
+
+          <div class="builder-layout">
+            <div>
+              <!-- A & B: Flowers & Stems -->
+              <div class="builder-step">
+                <h3>A & B. Fleurs et nombre de tiges</h3>
+                <div id="builder-flowers-list"></div>
+              </div>
+
+              <!-- C: Shape -->
+              <div class="builder-step">
+                <h3>C. Forme du bouquet</h3>
+                <div class="option-grid" id="builder-shapes"></div>
+              </div>
+
+              <!-- D: Wrapping -->
+              <div class="builder-step">
+                <h3>D. Papier d'emballage</h3>
+                <div class="option-grid" id="builder-wraps"></div>
+              </div>
+
+              <!-- E: Accessories -->
+              <div class="builder-step">
+                <h3>E. Rubans & accessoires</h3>
+                <div class="option-grid" id="builder-accessories"></div>
+              </div>
+
+              <!-- 6: Personalized Message Card -->
+              <div class="builder-step">
+                <h3>Carte avec message personnalisé</h3>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="card-recipient">Prénom du destinataire</label>
+                    <input type="text" id="card-recipient" class="form-control" placeholder="Ex: Selma" oninput="updateBuilderPreview()" />
+                  </div>
+                  <div class="form-group">
+                    <label for="card-style">Style de carte</label>
+                    <select id="card-style" class="form-control" onchange="updateBuilderPreview()">
+                      <option value="classic-style">Classique & Élégant</option>
+                      <option value="modern-style">Doux & Moderne</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="card-message">Votre message</label>
+                  <textarea id="card-message" rows="3" class="form-control" placeholder="Écrivez un message touchant..." oninput="updateBuilderPreview()"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- F & G: Live + AI Preview & Price Breakdown -->
+            <div class="preview-sticky">
+              <div class="bouquet-canvas">
+                <span class="badge badge-rose">Aperçu en direct</span>
+                <div class="bouquet-visual-stage" id="bouquet-visual-stage">
+                  <div class="bouquet-stems-badge" id="bouquet-stems-count">0 tiges</div>
+                </div>
+                <div id="bouquet-summary-text" style="font-size:0.9rem; color:var(--ink); margin-bottom:14px;"></div>
+
+                <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="generateAiBouquetRender()">
+                  ✨ Prévisualisation assistée par IA
+                </button>
+
+                <div class="ai-render-box" id="ai-render-box">
+                  <img id="ai-render-img" src="https://images.unsplash.com/photo-1487530811168-75b54bed4471?auto=format&fit=crop&w=900&q=80" alt="Aperçu IA du bouquet" />
+                  <div id="ai-render-caption" style="font-size:0.82rem; color:var(--muted);">
+                    Cliquez sur « Prévisualisation assistée par IA » pour générer un rendu basé sur vos fleurs, couleurs, forme et accessoires.
+                  </div>
+                </div>
+
+                <!-- Card live preview -->
+                <div class="greeting-preview classic-style" id="card-live-preview">
+                  <div style="font-weight:700; color:var(--bordeaux); margin-bottom:4px;" id="card-preview-to">Pour : —</div>
+                  <div id="card-preview-body">Votre message apparaîtra ici...</div>
+                </div>
+
+                <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--beige-dark); text-align:left;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">
+                    <span>Fleurs & tiges</span>
+                    <span id="price-flowers">0 DZD</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">
+                    <span>Forme & emballage</span>
+                    <span id="price-wrap">0 DZD</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+                    <span>Accessoires</span>
+                    <span id="price-acc">0 DZD</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:1.25rem; font-weight:700; color:var(--bordeaux-dark); margin-bottom:16px;">
+                    <span>Total estimé</span>
+                    <span id="price-total">0 DZD</span>
+                  </div>
+                  <button type="button" class="btn btn-primary" style="width:100%;" onclick="addCustomBouquetToCart()">
+                    Ajouter mon bouquet au panier
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CART & CHECKOUT VIEW -->
+      <section id="view-cart" class="page-section hidden">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Mon panier & Commande</h2>
+              <p>Vérifiez vos articles, choisissez la livraison à domicile ou le retrait en boutique, puis confirmez.</p>
+            </div>
+          </div>
+
+          <div class="builder-layout">
+            <div>
+              <div id="cart-items-list"></div>
+            </div>
+
+            <div class="card card-body" style="align-self:start;">
+              <h3 style="font-size:1.6rem; color:var(--bordeaux); margin-bottom:14px;">Commande et livraison</h3>
+              <form id="checkout-form" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                  <label>Mode de réception</label>
+                  <div style="display:flex; gap:10px;">
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:500;">
+                      <input type="radio" name="deliveryMode" value="delivery" checked onchange="toggleAddressField()" />
+                      Livraison à domicile
+                    </label>
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:500;">
+                      <input type="radio" name="deliveryMode" value="pickup" onchange="toggleAddressField()" />
+                      Retrait en boutique
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="order-name">Nom du client</label>
+                  <input type="text" id="order-name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="order-phone">Numéro de téléphone</label>
+                  <input type="tel" id="order-phone" class="form-control" required />
+                </div>
+                <div class="form-group" id="order-address-group">
+                  <label for="order-address">Adresse de livraison (Wilaya, commune, rue)</label>
+                  <input type="text" id="order-address" class="form-control" placeholder="Ex: Hydra, Alger" />
+                </div>
+                <div class="form-group">
+                  <label for="order-date">Date souhaitée</label>
+                  <input type="date" id="order-date" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="order-notes">Instructions supplémentaires</label>
+                  <textarea id="order-notes" rows="2" class="form-control" placeholder="Heure préférée, interphone..."></textarea>
+                </div>
+
+                <div style="background:var(--offwhite); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border); margin-bottom:16px;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.9rem;">
+                    <span>Sous-total articles</span>
+                    <span id="summary-subtotal">0 DZD</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem;">
+                    <span>Frais de livraison</span>
+                    <span id="summary-delivery">0 DZD</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:700; color:var(--bordeaux);">
+                    <span>Total à payer</span>
+                    <span id="summary-total">0 DZD</span>
+                  </div>
+                  <div style="margin-top:8px; font-size:0.82rem; color:var(--success);" id="summary-points">
+                    +0 points fidélité gagnés sur cette commande
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">Confirmer la commande</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. LOYALTY PROGRAM VIEW -->
+      <section id="view-loyalty" class="page-section hidden">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Programme de fidélité Flory's</h2>
+              <p>Gagnez 10 points pour chaque tranche de 1 000 DZD dépensée et débloquez des avantages exclusifs.</p>
+            </div>
+          </div>
+
+          <div class="card card-body" style="margin-bottom:28px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div>
+                <span class="badge badge-rose" id="loyalty-tier-badge">Niveau Bronze</span>
+                <h3 style="font-size:2rem; color:var(--bordeaux-dark); margin-top:6px;" id="loyalty-points-display">0 points disponibles</h3>
+              </div>
+              <div style="text-align:right;" id="loyalty-next-goal"></div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="loyalty-progress-bar" style="width:0%;"></div>
+            </div>
+            <p style="font-size:0.88rem; color:var(--muted);" id="loyalty-progress-caption"></p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card card-body">
+              <span class="badge badge-rose">0 – 299 pts</span>
+              <h3 style="font-size:1.6rem; color:var(--bordeaux); margin:10px 0;">Niveau Bronze</h3>
+              <ul style="padding-left:18px; color:var(--muted); font-size:0.9rem; display:grid; gap:6px;">
+                <li>Cumul de points sur chaque commande</li>
+                <li>Carte message personnalisée incluse</li>
+                <li>Accès aux offres saisonnières</li>
+              </ul>
+            </div>
+            <div class="card card-body">
+              <span class="badge badge-rose">300 – 799 pts</span>
+              <h3 style="font-size:1.6rem; color:var(--bordeaux); margin:10px 0;">Niveau Argent</h3>
+              <ul style="padding-left:18px; color:var(--muted); font-size:0.9rem; display:grid; gap:6px;">
+                <li>5 % de remise sur les bouquets classiques</li>
+                <li>Ruban satiné offert sur les créations</li>
+                <li>Priorité sur les éditions limitées</li>
+              </ul>
+            </div>
+            <div class="card card-body">
+              <span class="badge badge-rose">800+ pts</span>
+              <h3 style="font-size:1.6rem; color:var(--bordeaux); margin:10px 0;">Niveau Or</h3>
+              <ul style="padding-left:18px; color:var(--muted); font-size:0.9rem; display:grid; gap:6px;">
+                <li>Livraison standard offerte en zone couverte</li>
+                <li>10 % d'avantage fidélité sur vos commandes</li>
+                <li>Accès VIP aux créations événements</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ACCOUNT VIEW -->
+      <section id="view-account" class="page-section hidden">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Mon compte & Historique</h2>
+              <p>Retrouvez vos informations personnelles et vos commandes passées chez Flory's.</p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:28px;">
+            <div class="card card-body" id="account-profile-card"></div>
+            <div class="card card-body" id="account-loyalty-card"></div>
+          </div>
+
+          <h3 style="font-size:1.7rem; color:var(--bordeaux); margin-bottom:14px;">Mes commandes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Référence</th>
+                  <th>Date souhaitée</th>
+                  <th>Mode</th>
+                  <th>Total</th>
+                  <th>Points</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="account-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ADMIN DASHBOARD VIEW -->
+      <section id="view-admin" class="page-section hidden">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Interface Administrateur</h2>
+              <p>Gérez le catalogue, les prix en DZD, les stocks, les commandes, les clients et les points de fidélité.</p>
+            </div>
+          </div>
+
+          <!-- Add / Edit Product -->
+          <div class="card card-body" style="margin-bottom:28px;">
+            <h3 style="font-size:1.5rem; color:var(--bordeaux); margin-bottom:14px;" id="admin-form-title">Ajouter un nouveau bouquet</h3>
+            <form id="admin-product-form" onsubmit="saveAdminProduct(event)">
+              <input type="hidden" id="admin-prod-id" />
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="admin-prod-name">Nom du bouquet</label>
+                  <input type="text" id="admin-prod-name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="admin-prod-category">Catégorie</label>
+                  <select id="admin-prod-category" class="form-control">
+                    <option value="Roses">Bouquets de roses</option>
+                    <option value="Tulipes">Bouquets de tulipes</option>
+                    <option value="Mixtes">Bouquets mixtes</option>
+                    <option value="Saisonniers">Bouquets de fleurs saisonnières</option>
+                    <option value="Occasions">Bouquets pour occasions spéciales</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="admin-prod-price">Prix (DZD)</label>
+                  <input type="number" id="admin-prod-price" class="form-control" min="500" step="100" required />
+                </div>
+                <div class="form-group">
+                  <label for="admin-prod-stock">Stock disponible</label>
+                  <input type="number" id="admin-prod-stock" class="form-control" min="0" required />
+                </div>
+                <div class="form-group">
+                  <label for="admin-prod-img">URL de la photographie</label>
+                  <input type="url" id="admin-prod-img" class="form-control" placeholder="https://..." required />
+                </div>
+                <div class="form-group">
+                  <label for="admin-prod-popular">Populaire sur l'accueil ?</label>
+                  <select id="admin-prod-popular" class="form-control">
+                    <option value="true">Oui</option>
+                    <option value="false">Non</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="admin-prod-desc">Description</label>
+                <input type="text" id="admin-prod-desc" class="form-control" required />
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn btn-primary">Enregistrer le produit</button>
+                <button type="button" class="btn btn-secondary" onclick="resetAdminForm()">Réinitialiser</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Products Table -->
+          <h3 style="font-size:1.5rem; color:var(--bordeaux); margin-bottom:12px;">Catalogue & Stocks</h3>
+          <div class="table-wrap" style="margin-bottom:28px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bouquet</th>
+                  <th>Catégorie</th>
+                  <th>Prix (DZD)</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Orders Table -->
+          <h3 style="font-size:1.5rem; color:var(--bordeaux); margin-bottom:12px;">Commandes clients</h3>
+          <div class="table-wrap" style="margin-bottom:28px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Client</th>
+                  <th>Téléphone & Mode</th>
+                  <th>Date</th>
+                  <th>Total</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Clients & Loyalty Table -->
+          <h3 style="font-size:1.5rem; color:var(--bordeaux); margin-bottom:12px;">Clients & Points de fidélité</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom d'utilisateur</th>
+                  <th>E-mail</th>
+                  <th>Téléphone</th>
+                  <th>Points</th>
+                  <th>Niveau</th>
+                </tr>
+              </thead>
+              <tbody id="admin-clients-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="logo" style="color:#fff; margin-bottom:12px;">
+              <span class="logo-mark">✿</span>
+              <span>Flory's</span>
+            </div>
+            <p style="font-size:0.9rem; color:rgba(255,255,255,0.82);">
+              Boutique florale élégante en Algérie dédiée aux bouquets raffinés, compositions personnalisées et moments inoubliables.
+            </p>
+          </div>
+          <div>
+            <h4>Coordonnées</h4>
+            <p class="footer-link">📍 18 Rue Didouche Mourad, Alger</p>
+            <p class="footer-link">📞 +213 (0) 21 65 43 21</p>
+            <p class="footer-link">✉️ contact@florys-fleurs.dz</p>
+          </div>
+          <div>
+            <h4>Réseaux sociaux</h4>
+            <button type="button" class="footer-link" onclick="showToast('Instagram @florys.algerie — à bientôt !')">Instagram — @florys.algerie</button>
+            <button type="button" class="footer-link" onclick="showToast('Facebook Flory\'s Fleurs Algérie')">Facebook — Flory's Fleurs</button>
+            <button type="button" class="footer-link" onclick="showToast('TikTok @florys.studio')">TikTok — @florys.studio</button>
+          </div>
+          <div>
+            <h4>Informations légales</h4>
+            <button type="button" class="footer-link" onclick="openLegalModal('cgu')">Conditions générales</button>
+            <button type="button" class="footer-link" onclick="openLegalModal('privacy')">Politique de confidentialité</button>
+          </div>
+        </div>
+        <div style="padding-top:20px; font-size:0.84rem; color:rgba(255,255,255,0.72); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <span>© <span id="year-span">2026</span> Flory's. Tous droits réservés.</span>
+          <span>Monnaie : Dinar algérien (DZD)</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="modal-backdrop hidden" onclick="closeLegalModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="legal-modal-title" style="font-size:1.8rem; color:var(--bordeaux);"></h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('legal-modal').classList.add('hidden')">Fermer</button>
+      </div>
+      <div id="legal-modal-body" style="font-size:0.92rem; color:var(--ink); line-height:1.7;"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== STATE & INITIAL DATA ====================
+    const STORAGE_KEY = 'florys_state_v1';
+
+    const CATEGORIES = [
+      { id: 'all', label: 'Tous les bouquets' },
+      { id: 'Roses', label: 'Bouquets de roses' },
+      { id: 'Tulipes', label: 'Bouquets de tulipes' },
+      { id: 'Mixtes', label: 'Bouquets mixtes' },
+      { id: 'Saisonniers', label: 'Fleurs saisonnières' },
+      { id: 'Occasions', label: 'Occasions spéciales' }
+    ];
+
+    const BUILDER_FLOWERS = [
+      { id: 'rose_rouge', name: 'Roses rouges', price: 350, color: '#9e1b32' },
+      { id: 'rose_rose', name: 'Roses roses', price: 320, color: '#e38da1' },
+      { id: 'rose_blanche', name: 'Roses blanches', price: 320, color: '#f3efe9' },
+      { id: 'tulipe', name: 'Tulipes', price: 280, color: '#e85d75' },
+      { id: 'lys', name: 'Lys élégants', price: 420, color: '#f6d6de' },
+      { id: 'marguerite', name: 'Marguerites', price: 180, color: '#f9d65c' },
+      { id: 'pivoine_saison', name: 'Pivoines & feuillage', price: 460, color: '#c97288' }
+    ];
+
+    const BUILDER_SHAPES = [
+      { id: 'Rond', label: 'Rond', fee: 400 },
+      { id: 'En cascade', label: 'En cascade', fee: 900 },
+      { id: 'Classique', label: 'Classique', fee: 500 },
+      { id: 'Naturel', label: 'Naturel', fee: 350 }
+    ];
+
+    const BUILDER_WRAPS = [
+      { id: 'Beige', label: 'Beige', swatch: '#e6d6c3', fee: 350 },
+      { id: 'Rose pâle', label: 'Rose pâle', swatch: '#f5d5dc', fee: 400 },
+      { id: 'Bordeaux', label: 'Bordeaux', swatch: '#6d1b2b', fee: 450 },
+      { id: 'Blanc cassé', label: 'Blanc cassé', swatch: '#f7f4ef', fee: 350 }
+    ];
+
+    const BUILDER_ACCESSORIES = [
+      { id: 'Rubans en satin', label: 'Rubans en satin', price: 300 },
+      { id: 'Petites décorations florales', label: 'Petites décorations', price: 450 },
+      { id: 'Gypsophile & perles', label: 'Éléments supplémentaires', price: 550 }
+    ];
+
+    // Lightweight deterministic hash for demo session tokens/password checks (production requires backend bcrypt + HTTPS)
+    function hashSecret(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'h_' + (h >>> 0).toString(16);
+    }
+
+    const defaultState = {
+      lang: 'fr',
+      currentUserEmail: null,
+      users: [
+        {
+          username: 'Amira Mansouri',
+          email: 'amira@florys.dz',
+          phone: '0551 23 45 67',
+          passwordHash: hashSecret('Fleur123!'),
+          role: 'customer',
+          points: 340
+        },
+        {
+          username: 'Administratrice Flory\'s',
+          email: 'admin@florys.dz',
+          phone: '0660 00 11 22',
+          passwordHash: hashSecret('Admin123!'),
+          role: 'admin',
+          points: 900
+        }
+      ],
+      products: [
+        {
+          id: 'p1',
+          name: 'Velours Bordeaux',
+          category: 'Roses',
+          price: 6800,
+          stock: 14,
+          popular: true,
+          image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80',
+          description: 'Roses rouges profondes et feuillage délicat noués d’un ruban bordeaux.'
+        },
+        {
+          id: 'p2',
+          name: 'Douceur Rosée',
+          category: 'Roses',
+          price: 5900,
+          stock: 10,
+          popular: true,
+          image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80',
+          description: 'Harmonie de roses pâles et blancs cassés pour déclarer votre affection.'
+        },
+        {
+          id: 'p3',
+          name: 'Printemps en Tulipes',
+          category: 'Tulipes',
+          price: 5400,
+          stock: 9,
+          popular: true,
+          image: 'https://images.unsplash.com/photo-1520763185298-15c7564004eb?auto=format&fit=crop&w=900&q=80',
+          description: 'Tulipes fraîches aux nuances printanières enveloppées de papier beige.'
+        },
+        {
+          id: 'p4',
+          name: 'Symphonie Champêtre',
+          category: 'Mixtes',
+          price: 6200,
+          stock: 12,
+          popular: false,
+          image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
+          description: 'Association raffinée de roses, marguerites et fleurs lumineuses.'
+        },
+        {
+          id: 'p5',
+          name: 'Éclat de Saison',
+          category: 'Saisonniers',
+          price: 4900,
+          stock: 6,
+          popular: false,
+          image: 'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=900&q=80',
+          description: 'Sélection florale de saison cueillie pour sa fraîcheur et son parfum.'
+        },
+        {
+          id: 'p6',
+          name: 'Célébration Royale',
+          category: 'Occasions',
+          price: 9500,
+          stock: 4,
+          popular: false,
+          image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=80',
+          description: 'Grand bouquet prestige pensé pour fiançailles, mariages et grandes fêtes.'
+        }
+      ],
+      cart: [],
+      orders: [
+        {
+          id: 'FL-1042',
+          customerEmail: 'amira@florys.dz',
+          customerName: 'Amira Mansouri',
+          phone: '0551 23 45 67',
+          mode: 'delivery',
+          address: 'Hydra, Alger',
+          date: '2026-12-10',
+          notes: 'Appeler à l’arrivée',
+          items: [{ name: 'Velours Bordeaux', qty: 1, unitPrice: 6800 }],
+          total: 7400,
+          pointsEarned: 70,
+          status: 'Confirmée'
+        }
+      ]
+    };
+
+    let state = loadState();
+    let activeCategory = 'all';
+    let currentView = 'home';
+
+    const builderState = {
+      stems: { rose_rouge: 6, rose_rose: 4, rose_blanche: 0, tulipe: 0, lys: 0, marguerite: 0, pivoine_saison: 0 },
+      shape: 'Rond',
+      wrap: 'Beige',
+      accessories: ['Rubans en satin']
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(defaultState), ...parsed };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatDZD(amount) {
+      return Number(amount || 0).toLocaleString('fr-DZ') + ' DZD';
+    }
+
+    function getLoyaltyTier(points) {
+      if (points >= 800) {
+        return { name: 'Or', nextMin: null, currentMin: 800, discount: 0.10, freeDelivery: true };
+      }
+      if (points >= 300) {
+        return { name: 'Argent', nextMin: 800, currentMin: 300, discount: 0.05, freeDelivery: false };
+      }
+      return { name: 'Bronze', nextMin: 300, currentMin: 0, discount: 0, freeDelivery: false };
+    }
+
+    function getCurrentUser() {
+      return state.users.find(u => u.email === state.currentUserEmail) || null;
+    }
+
+    function showToast(msg, type = '') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    // ==================== LANGUAGE SWITCHER ====================
+    function setLanguage(lang) {
+      state.lang = lang;
+      saveState();
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      renderLanguageSwitches();
+      const labels = {
+        fr: 'Langue : Français (DZD)',
+        ar: 'اللغة : العربية (د.ج)',
+        en: 'Language : English (DZD)'
+      };
+      showToast(labels[lang] || labels.fr, 'success');
+    }
+
+    function renderLanguageSwitches() {
+      const html = ['fr', 'ar', 'en'].map(l =>
+        `<button type="button" class="lang-btn ${state.lang === l ? 'active' : ''}" onclick="setLanguage('${l}')">${l.toUpperCase()}</button>`
+      ).join('');
+      document.getElementById('auth-lang-switch').innerHTML = html;
+      document.getElementById('app-lang-switch').innerHTML = html;
+    }
+
+    // ==================== AUTHENTICATION ====================
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-register').classList.toggle('active', !isLogin);
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('register-form').classList.toggle('hidden', isLogin);
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('reg-error').classList.add('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+
+      const user = state.users.find(u => u.email.toLowerCase() === email && u.passwordHash === hashSecret(password));
+      if (!user) {
+        errEl.textContent = 'Adresse e-mail ou mot de passe incorrect.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      state.currentUserEmail = user.email;
+      saveState();
+      enterStore(`Bonjour ${user.username}, ravie de vous revoir sur Flory's !`);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const errEl = document.getElementById('reg-error');
+
+      if (username.length < 2) {
+        errEl.textContent = 'Veuillez saisir un nom d’utilisateur valide.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (password.length < 6) {
+        errEl.textContent = 'Le mot de passe doit contenir au moins 6 caractères.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        errEl.textContent = 'Un compte existe déjà avec cette adresse e-mail.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const newUser = {
+        username,
+        email,
+        phone,
+        passwordHash: hashSecret(password),
+        role: 'customer',
+        points: 50
+      };
+      state.users.push(newUser);
+      state.currentUserEmail = newUser.email;
+      saveState();
+      errEl.classList.add('hidden');
+      enterStore(`Bienvenue chez Flory's, ${username} ! (+50 pts de bienvenue offerts)`);
+    }
+
+    function handleLogout() {
+      state.currentUserEmail = null;
+      saveState();
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      showToast('Vous êtes déconnecté.');
+    }
+
+    function enterStore(welcomeMsg) {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('welcome-banner').textContent = `Bienvenue, ${user.username}`;
+      document.getElementById('nav-admin-btn').classList.toggle('hidden', user.role !== 'admin');
+
+      prefillOrderForm(user);
+      renderAllViews();
+      navigateTo('home');
+      if (welcomeMsg) showToast(welcomeMsg, 'success');
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigateTo(viewName) {
+      const user = getCurrentUser();
+      if (!user) return;
+      if (viewName === 'admin' && user.role !== 'admin') {
+        showToast('Accès réservé aux administrateurs.', 'error');
+        return;
+      }
+
+      currentView = viewName;
+      document.querySelectorAll('section.page-section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== `view-${viewName}`);
+      });
+      document.querySelectorAll('#nav-links .nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === viewName);
+      });
+      document.getElementById('nav-links').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAllViews();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('nav-links').classList.toggle('open');
+    }
+
+    // ==================== CATALOGUE & PRODUCTS ====================
+    function stockBadge(stock) {
+      if (stock <= 0) return '<span class="badge badge-out">Rupture de stock</span>';
+      if (stock <= 5) return `<span class="badge badge-low">Stock limité (${stock})</span>`;
+      return `<span class="badge badge-ok">En stock (${stock})</span>`;
+    }
+
+    function productCardHTML(prod) {
+      const disabled = prod.stock <= 0 ? 'disabled style="opacity:0.5; cursor:not-allowed;"' : '';
+      return `
+        <div class="card">
+          <img class="product-img" src="${prod.image}" alt="${prod.name}" loading="lazy" />
+          <div class="card-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="badge badge-rose">${prod.category}</span>
+              ${stockBadge(prod.stock)}
+            </div>
+            <h3 style="font-size:1.55rem; color:var(--bordeaux-dark); margin-bottom:6px;">${prod.name}</h3>
+            <p style="font-size:0.89rem; color:var(--muted); margin-bottom:14px;">${prod.description}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <span class="price-tag">${formatDZD(prod.price)}</span>
+              <button type="button" class="btn btn-primary btn-sm" ${disabled} onclick="addProductToCart('${prod.id}')">
+                Ajouter au panier
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeAndShop() {
+      const popular = state.products.filter(p => p.popular).slice(0, 3);
+      document.getElementById('popular-products-grid').innerHTML = popular.map(productCardHTML).join('');
+
+      document.getElementById('category-filters').innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" class="filter-chip ${activeCategory === cat.id ? 'active' : ''}" onclick="filterCategory('${cat.id}')">${cat.label}</button>`
+      ).join('');
+
+      const filtered = activeCategory === 'all'
+        ? state.products
+        : state.products.filter(p => p.category === activeCategory);
+
+      document.getElementById('shop-products-grid').innerHTML = filtered.length
+        ? filtered.map(productCardHTML).join('')
+        : '<p style="color:var(--muted);">Aucun bouquet dans cette catégorie pour le moment.</p>';
+    }
+
+    function filterCategory(catId) {
+      activeCategory = catId;
+      renderHomeAndShop();
+    }
+
+    // ==================== CUSTOM BOUQUET BUILDER ====================
+    function renderBuilderControls() {
+      document.getElementById('builder-flowers-list').innerHTML = BUILDER_FLOWERS.map(f => {
+        const count = builderState.stems[f.id] || 0;
+        return `
+          <div class="flower-row">
+            <div>
+              <div style="font-weight:600; font-size:0.93rem;">
+                <span style="display:inline-block; width:11px; height:11px; border-radius:50%; background:${f.color}; margin-right:6px; border:1px solid rgba(0,0,0,0.15);"></span>
+                ${f.name}
+              </div>
+              <div style="font-size:0.8rem; color:var(--muted);">${formatDZD(f.price)} / tige</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeStems('${f.id}', -1)">−</button>
+              <span style="min-width:22px; text-align:center; font-weight:700;">${count}</span>
+              <button type="button" class="qty-btn" onclick="changeStems('${f.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('builder-shapes').innerHTML = BUILDER_SHAPES.map(s => `
+        <button type="button" class="option-card ${builderState.shape === s.id ? 'selected' : ''}" onclick="selectShape('${s.id}')">
+          <div>${s.label}</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">+${formatDZD(s.fee)}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('builder-wraps').innerHTML = BUILDER_WRAPS.map(w => `
+        <button type="button" class="option-card ${builderState.wrap === w.id ? 'selected' : ''}" onclick="selectWrap('${w.id}')">
+          <div class="swatch-dot" style="background:${w.swatch};"></div>
+          <div>${w.label}</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">+${formatDZD(w.fee)}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('builder-accessories').innerHTML = BUILDER_ACCESSORIES.map(a => {
+        const active = builderState.accessories.includes(a.id);
+        return `
+          <button type="button" class="option-card ${active ? 'selected' : ''}" onclick="toggleAccessory('${a.id}')">
+            <div>${a.label}</div>
+            <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">+${formatDZD(a.price)}</div>
+          </button>
+        `;
+      }).join('');
+
+      updateBuilderPreview();
+    }
+
+    function changeStems(flowerId, delta) {
+      const next = Math.max(0, Math.min(48, (builderState.stems[flowerId] || 0) + delta));
+      builderState.stems[flowerId] = next;
+      renderBuilderControls();
+    }
+
+    function selectShape(shapeId) {
+      builderState.shape = shapeId;
+      renderBuilderControls();
+    }
+
+    function selectWrap(wrapId) {
+      builderState.wrap = wrapId;
+      renderBuilderControls();
+    }
+
+    function toggleAccessory(accId) {
+      const idx = builderState.accessories.indexOf(accId);
+      if (idx >= 0) builderState.accessories.splice(idx, 1);
+      else builderState.accessories.push(accId);
+      renderBuilderControls();
+    }
+
+    function computeBuilderPricing() {
+      let flowersCost = 0;
+      let totalStems = 0;
+      const activeFlowers = [];
+
+      BUILDER_FLOWERS.forEach(f => {
+        const qty = builderState.stems[f.id] || 0;
+        if (qty > 0) {
+          flowersCost += qty * f.price;
+          totalStems += qty;
+          activeFlowers.push(`${qty} ${f.name}`);
+        }
+      });
+
+      const shapeObj = BUILDER_SHAPES.find(s => s.id === builderState.shape) || BUILDER_SHAPES[0];
+      const wrapObj = BUILDER_WRAPS.find(w => w.id === builderState.wrap) || BUILDER_WRAPS[0];
+      const wrapCost = shapeObj.fee + wrapObj.fee;
+
+      const accCost = builderState.accessories.reduce((sum, id) => {
+        const found = BUILDER_ACCESSORIES.find(a => a.id === id);
+        return sum + (found ? found.price : 0);
+      }, 0);
+
+      return {
+        flowersCost,
+        wrapCost,
+        accCost,
+        total: flowersCost + wrapCost + accCost,
+        totalStems,
+        activeFlowers
+      };
+    }
+
+    function updateBuilderPreview() {
+      const p = computeBuilderPricing();
+      const wrapObj = BUILDER_WRAPS.find(w => w.id === builderState.wrap) || BUILDER_WRAPS[0];
+
+      document.getElementById('bouquet-stems-count').textContent = `${p.totalStems} tige${p.totalStems > 1 ? 's' : ''}`;
+      const stage = document.getElementById('bouquet-visual-stage');
+      stage.style.background = `radial-gradient(circle at 35% 30%, var(--rose-pale), ${wrapObj.swatch} 68%, var(--bordeaux-soft) 100%)`;
+      stage.style.borderRadius = builderState.shape === 'En cascade' ? '42% 42% 58% 58%' : '50%';
+
+      document.getElementById('bouquet-summary-text').textContent = p.activeFlowers.length
+        ? `${p.activeFlowers.join(' • ')} — Forme ${builderState.shape}, papier ${builderState.wrap}`
+        : 'Ajoutez des tiges pour composer votre bouquet.';
+
+      document.getElementById('price-flowers').textContent = formatDZD(p.flowersCost);
+      document.getElementById('price-wrap').textContent = formatDZD(p.wrapCost);
+      document.getElementById('price-acc').textContent = formatDZD(p.accCost);
+      document.getElementById('price-total').textContent = formatDZD(p.total);
+
+      // Message card live preview
+      const toVal = document.getElementById('card-recipient').value.trim();
+      const msgVal = document.getElementById('card-message').value.trim();
+      const styleVal = document.getElementById('card-style').value;
+
+      const cardEl = document.getElementById('card-live-preview');
+      cardEl.className = `greeting-preview ${styleVal}`;
+      document.getElementById('card-preview-to').textContent = toVal ? `Pour ${toVal},` : 'Pour : —';
+      document.getElementById('card-preview-body').textContent = msgVal || 'Votre message apparaîtra ici...';
+    }
+
+    function generateAiBouquetRender() {
+      const p = computeBuilderPricing();
+      if (p.totalStems === 0) {
+        showToast('Sélectionnez au moins une fleur avant de générer l’aperçu IA.', 'error');
+        return;
+      }
+
+      const galleryByWrap = {
+        'Bordeaux': 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80',
+        'Rose pâle': 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80',
+        'Beige': 'https://images.unsplash.com/photo-1487530811168-75b54bed4471?auto=format&fit=crop&w=900&q=80',
+        'Blanc cassé': 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80'
+      };
+
+      const imgEl = document.getElementById('ai-render-img');
+      imgEl.src = galleryByWrap[builderState.wrap] || galleryByWrap['Beige'];
+      const accText = builderState.accessories.length ? builderState.accessories.join(', ') : 'finition épurée';
+      document.getElementById('ai-render-caption').textContent =
+        `Rendu IA (${builderState.shape}, emballage ${builderState.wrap}, ${accText}) : ${p.activeFlowers.join(', ')}.`;
+      showToast('Prévisualisation IA mise à jour !', 'success');
+    }
+
+    function addCustomBouquetToCart() {
+      const p = computeBuilderPricing();
+      if (p.totalStems === 0) {
+        showToast('Veuillez choisir au moins une tige de fleur.', 'error');
+        return;
+      }
+
+      const toVal = document.getElementById('card-recipient').value.trim();
+      const msgVal = document.getElementById('card-message').value.trim();
+
+      state.cart.push({
+        id: 'custom_' + Date.now(),
+        type: 'custom',
+        name: `Bouquet Sur Mesure (${builderState.shape})`,
+        detail: `${p.activeFlowers.join(', ')} • Papier ${builderState.wrap}${msgVal ? ` • Carte : "${msgVal}"` : ''}${toVal ? ` (${toVal})` : ''}`,
+        unitPrice: p.total,
+        qty: 1
+      });
+      saveState();
+      updateCartBadge();
+      showToast('Bouquet personnalisé ajouté au panier !', 'success');
+    }
+
+    // ==================== CART & CHECKOUT ====================
+    function addProductToCart(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) {
+        showToast('Ce bouquet n’est plus disponible.', 'error');
+        return;
+      }
+
+      const existing = state.cart.find(item => item.productId === productId);
+      const currentQty = existing ? existing.qty : 0;
+      if (currentQty + 1 > prod.stock) {
+        showToast(`Stock maximal atteint (${prod.stock} disponibles).`, 'error');
+        return;
+      }
+
+      if (existing) existing.qty += 1;
+      else {
+        state.cart.push({
+          id: 'item_' + Date.now() + '_' + productId,
+          productId,
+          type: 'catalog',
+          name: prod.name,
+          detail: prod.category,
+          unitPrice: prod.price,
+          qty: 1
+        });
+      }
+      saveState();
+      updateCartBadge();
+      showToast(`« ${prod.name} » ajouté au panier.`, 'success');
+    }
+
+    function updateCartQty(itemId, delta) {
+      const idx = state.cart.findIndex(i => i.id === itemId);
+      if (idx === -1) return;
+      const item = state.cart[idx];
+
+      if (delta > 0 && item.productId) {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (prod && item.qty + 1 > prod.stock) {
+          showToast('Quantité supérieure au stock disponible.', 'error');
+          return;
+        }
+      }
+
+      item.qty += delta;
+      if (item.qty <= 0) state.cart.splice(idx, 1);
+      saveState();
+      renderCartView();
+    }
+
+    function removeCartItem(itemId) {
+      state.cart = state.cart.filter(i => i.id !== itemId);
+      saveState();
+      renderCartView();
+    }
+
+    function updateCartBadge() {
+      const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('nav-cart-count').textContent = totalItems;
+    }
+
+    function prefillOrderForm(user) {
+      document.getElementById('order-name').value = user.username || '';
+      document.getElementById('order-phone').value = user.phone || '';
+      const dateInput = document.getElementById('order-date');
+      if (!dateInput.value) {
+        const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+        dateInput.value = tomorrow;
+      }
+    }
+
+    function toggleAddressField() {
+      const mode = document.querySelector('input[name="deliveryMode"]:checked').value;
+      const addrGroup = document.getElementById('order-address-group');
+      const addrInput = document.getElementById('order-address');
+      if (mode === 'pickup') {
+        addrGroup.classList.add('hidden');
+        addrInput.required = false;
+      } else {
+        addrGroup.classList.remove('hidden');
+        addrInput.required = true;
+      }
+      renderCartSummary();
+    }
+
+    function renderCartSummary() {
+      const user = getCurrentUser();
+      const tier = getLoyaltyTier(user ? user.points : 0);
+      const subtotal = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const mode = document.querySelector('input[name="deliveryMode"]:checked')?.value || 'delivery';
+
+      let deliveryFee = 0;
+      if (subtotal > 0 && mode === 'delivery') {
+        deliveryFee = tier.freeDelivery ? 0 : 600;
+      }
+
+      const total = subtotal + deliveryFee;
+      const ptsEarned = Math.floor(total / 1000) * 10;
+
+      document.getElementById('summary-subtotal').textContent = formatDZD(subtotal);
+      document.getElementById('summary-delivery').textContent = mode === 'pickup'
+        ? 'Gratuit (Retrait)'
+        : (tier.freeDelivery && subtotal > 0 ? 'Offert (Niveau Or)' : formatDZD(deliveryFee));
+      document.getElementById('summary-total').textContent = formatDZD(total);
+      document.getElementById('summary-points').textContent = `+${ptsEarned} points fidélité gagnés sur cette commande`;
+    }
+
+    function renderCartView() {
+      updateCartBadge();
+      const listEl = document.getElementById('cart-items-list');
+      if (!state.cart.length) {
+        listEl.innerHTML = `
+          <div class="card card-body" style="text-align:center; padding:36px;">
+            <p style="color:var(--muted); margin-bottom:14px;">Votre panier est vide pour le moment.</p>
+            <button type="button" class="btn btn-primary" onclick="navigateTo('shop')">Découvrir nos bouquets</button>
+          </div>
+        `;
+        renderCartSummary();
+        return;
+      }
+
+      listEl.innerHTML = state.cart.map(item => `
+        <div class="card card-body" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+          <div style="max-width:390px;">
+            <h4 style="font-size:1.35rem; color:var(--bordeaux-dark);">${item.name}</h4>
+            <p style="font-size:0.84rem; color:var(--muted);">${item.detail}</p>
+            <div style="font-size:0.86rem; font-weight:600; color:var(--bordeaux); margin-top:4px;">${formatDZD(item.unitPrice)} / unité</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="updateCartQty('${item.id}', -1)">−</button>
+              <span style="min-width:20px; text-align:center; font-weight:700;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="updateCartQty('${item.id}', 1)">+</button>
+            </div>
+            <strong style="min-width:95px; text-align:right;">${formatDZD(item.unitPrice * item.qty)}</strong>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="removeCartItem('${item.id}')">Supprimer</button>
+          </div>
+        </div>
+      `).join('');
+
+      renderCartSummary();
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      if (!state.cart.length) {
+        showToast('Votre panier est vide.', 'error');
+        return;
+      }
+
+      const mode = document.querySelector('input[name="deliveryMode"]:checked').value;
+      const name = document.getElementById('order-name').value.trim();
+      const phone = document.getElementById('order-phone').value.trim();
+      const address = mode === 'delivery' ? document.getElementById('order-address').value.trim() : 'Retrait en boutique (Alger)';
+      const date = document.getElementById('order-date').value;
+      const notes = document.getElementById('order-notes').value.trim();
+
+      if (mode === 'delivery' && !address) {
+        showToast('Veuillez indiquer une adresse de livraison.', 'error');
+        return;
+      }
+
+      const subtotal = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const tier = getLoyaltyTier(user.points);
+      const deliveryFee = mode === 'delivery' && !tier.freeDelivery ? 600 : 0;
+      const total = subtotal + deliveryFee;
+      const ptsEarned = Math.floor(total / 1000) * 10;
+
+      // Decrement stock for catalog items
+      state.cart.forEach(item => {
+        if (item.productId) {
+          const prod = state.products.find(p => p.id === item.productId);
+          if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+        }
+      });
+
+      const order = {
+        id: 'FL-' + Math.floor(1000 + Math.random() * 9000),
+        customerEmail: user.email,
+        customerName: name,
+        phone,
+        mode,
+        address,
+        date,
+        notes,
+        items: state.cart.map(i => ({ name: i.name, qty: i.qty, unitPrice: i.unitPrice })),
+        total,
+        pointsEarned: ptsEarned,
+        status: 'Confirmée'
+      };
+
+      state.orders.unshift(order);
+      user.points += ptsEarned;
+      state.cart = [];
+      saveState();
+
+      renderAllViews();
+      showToast(`Commande ${order.id} confirmée ! +${ptsEarned} pts fidélité ajoutés.`, 'success');
+      navigateTo('account');
+    }
+
+    // ==================== LOYALTY & ACCOUNT ====================
+    function renderLoyaltyAndAccount() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const tier = getLoyaltyTier(user.points);
+
+      document.getElementById('topbar-loyalty').textContent = `${tier.name} • ${user.points} pts`;
+      document.getElementById('loyalty-tier-badge').textContent = `Niveau ${tier.name}`;
+      document.getElementById('loyalty-points-display').textContent = `${user.points} points disponibles`;
+
+      let pct = 100;
+      let nextText = 'Niveau maximal atteint !';
+      let caption = 'Vous profitez de tous les avantages du niveau Or.';
+
+      if (tier.nextMin) {
+        pct = Math.min(100, Math.round(((user.points - tier.currentMin) / (tier.nextMin - tier.currentMin)) * 100));
+        const remaining = tier.nextMin - user.points;
+        nextText = `Prochain palier : <strong>${tier.nextMin} pts</strong>`;
+        caption = `Plus que ${remaining} points pour atteindre le niveau suivant (${pct}%).`;
+      }
+
+      document.getElementById('loyalty-progress-bar').style.width = `${pct}%`;
+      document.getElementById('loyalty-next-goal').innerHTML = nextText;
+      document.getElementById('loyalty-progress-caption').textContent = caption;
+
+      document.getElementById('account-profile-card').innerHTML = `
+        <h3 style="font-size:1.55rem; color:var(--bordeaux); margin-bottom:10px;">Profil membre</h3>
+        <p><strong>Nom d'utilisateur :</strong> ${user.username}</p>
+        <p><strong>E-mail :</strong> ${user.email}</p>
+        <p><strong>Téléphone :</strong> ${user.phone}</p>
+        <p style="margin-top:8px;"><span class="badge badge-rose">Statut : ${tier.name}</span></p>
+      `;
+
+      document.getElementById('account-loyalty-card').innerHTML = `
+        <h3 style="font-size:1.55rem; color:var(--bordeaux); margin-bottom:10px;">Résumé fidélité</h3>
+        <p style="font-size:1.3rem; font-weight:700; color:var(--bordeaux);">${user.points} points</p>
+        <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">${caption}</p>
+      `;
+
+      const myOrders = state.orders.filter(o => o.customerEmail === user.email);
+      document.getElementById('account-orders-tbody').innerHTML = myOrders.length
+        ? myOrders.map(o => `
+            <tr>
+              <td><strong>${o.id}</strong></td>
+              <td>${o.date}</td>
+              <td>${o.mode === 'delivery' ? 'Livraison' : 'Retrait'}</td>
+              <td><strong>${formatDZD(o.total)}</strong></td>
+              <td>+${o.pointsEarned} pts</td>
+              <td><span class="badge badge-ok">${o.status}</span></td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="6" style="color:var(--muted);">Aucune commande enregistrée pour le moment.</td></tr>';
+    }
+
+    // ==================== ADMIN DASHBOARD ====================
+    function renderAdminView() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'admin') return;
+
+      document.getElementById('admin-products-tbody').innerHTML = state.products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.category}</td>
+          <td>${formatDZD(p.price)}</td>
+          <td>${p.stock}</td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="editAdminProduct('${p.id}')">Modifier</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="deleteAdminProduct('${p.id}')">Supprimer</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-orders-tbody').innerHTML = state.orders.map(o => `
+        <tr>
+          <td><strong>${o.id}</strong></td>
+          <td>${o.customerName} (${o.customerEmail})</td>
+          <td>${o.phone} • ${o.mode === 'delivery' ? 'Domicile' : 'Retrait'}</td>
+          <td>${o.date}</td>
+          <td><strong>${formatDZD(o.total)}</strong></td>
+          <td>
+            <select class="form-control" style="padding:5px 8px; width:auto;" onchange="updateOrderStatus('${o.id}', this.value)">
+              <option ${o.status === 'Confirmée' ? 'selected' : ''}>Confirmée</option>
+              <option ${o.status === 'En préparation' ? 'selected' : ''}>En préparation</option>
+              <option ${o.status === 'Livrée / Retirée' ? 'selected' : ''}>Livrée / Retirée</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-clients-tbody').innerHTML = state.users.map(u => {
+        const tier = getLoyaltyTier(u.points);
+        return `
+          <tr>
+            <td><strong>${u.username}</strong></td>
+            <td>${u.email}</td>
+            <td>${u.phone}</td>
+            <td>${u.points} pts</td>
+            <td><span class="badge badge-rose">${tier.name}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function editAdminProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('admin-form-title').textContent = `Modifier : ${p.name}`;
+      document.getElementById('admin-prod-id').value = p.id;
+      document.getElementById('admin-prod-name').value = p.name;
+      document.getElementById('admin-prod-category').value = p.category;
+      document.getElementById('admin-prod-price').value = p.price;
+      document.getElementById('admin-prod-stock').value = p.stock;
+      document.getElementById('admin-prod-img').value = p.image;
+      document.getElementById('admin-prod-popular').value = String(p.popular);
+      document.getElementById('admin-prod-desc').value = p.description;
+      document.getElementById('admin-product-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAdminForm() {
+      document.getElementById('admin-form-title').textContent = 'Ajouter un nouveau bouquet';
+      document.getElementById('admin-prod-id').value = '';
+      document.getElementById('admin-product-form').reset();
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('admin-prod-id').value;
+      const payload = {
+        name: document.getElementById('admin-prod-name').value.trim(),
+        category: document.getElementById('admin-prod-category').value,
+        price: Number(document.getElementById('admin-prod-price').value),
+        stock: Number(document.getElementById('admin-prod-stock').value),
+        image: document.getElementById('admin-prod-img').value.trim(),
+        popular: document.getElementById('admin-prod-popular').value === 'true',
+        description: document.getElementById('admin-prod-desc').value.trim()
+      };
+
+      if (id) {
+        const idx = state.products.findIndex(p => p.id === id);
+        if (idx !== -1) state.products[idx] = { ...state.products[idx], ...payload };
+        showToast('Produit mis à jour.', 'success');
+      } else {
+        state.products.unshift({ id: 'p_' + Date.now(), ...payload });
+        showToast('Nouveau bouquet ajouté au catalogue.', 'success');
+      }
+
+      saveState();
+      resetAdminForm();
+      renderAllViews();
+    }
+
+    function deleteAdminProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderAllViews();
+      showToast('Produit supprimé.');
+    }
+
+    function updateOrderStatus(orderId, status) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = status;
+        saveState();
+        showToast(`Statut de la commande ${orderId} : ${status}`, 'success');
+      }
+    }
+
+    // ==================== LEGAL MODAL ====================
+    function openLegalModal(type) {
+      const titleEl = document.getElementById('legal-modal-title');
+      const bodyEl = document.getElementById('legal-modal-body');
+      if (type === 'cgu') {
+        titleEl.textContent = 'Conditions générales de vente';
+        bodyEl.innerHTML = '<p>Les commandes passées sur <strong>Flory\'s</strong> sont facturées en dinars algériens (DZD). La livraison à domicile ou le retrait en boutique s’effectue selon la date choisie, sous réserve de disponibilité florale.</p>';
+      } else {
+        titleEl.textContent = 'Politique de confidentialité';
+        bodyEl.innerHTML = '<p>Vos coordonnées (nom, e-mail, téléphone, adresse et historique de commandes) servent uniquement au traitement de vos commandes et au suivi de votre programme de fidélité Flory\'s.</p>';
+      }
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+
+    function closeLegalModal(e) {
+      if (e.target.id === 'legal-modal') {
+        document.getElementById('legal-modal').classList.add('hidden');
+      }
+    }
+
+    // ==================== RENDER ORCHESTRATOR ====================
+    function renderAllViews() {
+      renderLanguageSwitches();
+      renderHomeAndShop();
+      renderBuilderControls();
+      renderCartView();
+      renderLoyaltyAndAccount();
+      renderAdminView();
+    }
+
+    // Boot
+    document.getElementById('year-span').textContent = new Date().getFullYear();
+    renderLanguageSwitches();
+    if (getCurrentUser()) {
+      enterStore();
+    }
+  </script>
+</body>
+</html>
